@@ -19,6 +19,12 @@ case "$1" in
         fi
         ;;
     off)
+        # Let the resume DRM rescan finish before touching monitors, and skip
+        # if eDP-1 is already enabled (avoids racing modesets / page-flip errors).
+        sleep 2
+        if hyprctl monitors | grep -q "^Monitor eDP-1"; then
+            exit 0
+        fi
         hyprctl eval 'hl.monitor({ output = "eDP-1", disabled = false, mode = "2880x1800@120", position = "auto-right", scale = 1.5 })'
         sleep 0.5
         restart_panel
