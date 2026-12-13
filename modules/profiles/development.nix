@@ -68,6 +68,7 @@ in
       nodejs
       bun
       prettierd
+      vite
 
       # Rust
       rustc
