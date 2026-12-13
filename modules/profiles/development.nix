@@ -138,6 +138,15 @@ in
       postgresql
     ];
 
+    # gpg needs an agent with a pinentry to create and use keys
+    programs.gnupg = {
+      package = pkgs.unstable.gnupg;
+      agent = {
+        enable = true;
+        pinentryPackage = pkgs.unstable.pinentry-qt;
+      };
+    };
+
     # Enable fonts for development
     fonts.packages = with pkgs.unstable; [
       nerd-fonts.blex-mono

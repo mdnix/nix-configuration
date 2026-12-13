@@ -1,6 +1,7 @@
 [user]
 	name = Marco De Luca
 	email = marcodl404@gmail.com
+	signingkey = 2B538810A1CD8463BC90AB6FB98BF2672F871F2C
 [credential]
 	helper = store
 [init]
